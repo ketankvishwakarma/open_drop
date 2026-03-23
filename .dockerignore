@@ -1,0 +1,6 @@
+uploads/
+toDownload/
+stats.json
+file-transfer-tool
+.git/
+node_modules/

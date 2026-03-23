@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Transfer Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 File Transfer</h1>
+            <p class="subtitle">Mac ↔ Android</p>
+        </header>
+
+        <div class="qr-section">
+            <div class="qr-card">
+                <h3>📱 Scan to Connect</h3>
+                <img id="qrCode" src="/qr" alt="QR Code" class="qr-image">
+                <p class="qr-hint">Scan with your Android camera</p>
+                <div class="server-url">
+                    <p class="url-label">Or enter this URL:</p>
+                    <p id="serverUrl" class="url-text">Loading...</p>
+                    <button id="copyUrlBtn" class="copy-btn">📋 Copy URL</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>Drop files here</h2>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" multiple hidden>
+                </div>
+            </div>
+        </div>
+
+        <div id="selectedFilesSection" class="selected-files-section hidden">
+            <div class="section-header">
+                <h2>📋 Selected Files</h2>
+                <button id="clearAllBtn" class="clear-all-btn">Clear All</button>
+            </div>
+            <div id="selectedFilesList" class="selected-files-list"></div>
+            <button id="uploadSelectedBtn" class="upload-selected-btn">⬆ Upload Selected Files</button>
+        </div>
+
+        <div id="uploadingSection" class="uploading-section hidden">
+            <div class="section-header">
+                <h2>⏫ Uploading Files</h2>
+                <div id="totalRemainingTime" class="time-badge">Calculating time...</div>
+            </div>
+
+            <div class="consolidated-progress-container">
+                <div class="progress-stats">
+                    <span id="totalUploadSpeed">0 KB/s</span>
+                    <span id="totalUploadCount">0 of 0 files</span>
+                    <span id="totalUploadPercent">0%</span>
+                </div>
+                <div class="main-progress-bar">
+                    <div id="totalProgressFill" class="main-progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="uploadingList" class="uploading-list"></div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Uploaded</span>
+                    <span id="totalUploads" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Last Uploaded</span>
+                    <span id="lastUploadTime" class="stat-value">Never</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="files-section">
+            <div class="section-header">
+                <h2>📥 Received Files</h2>
+                <span class="section-badge">from Android</span>
+            </div>
+            <div id="uploadsList" class="files-list">
+                <p class="empty-state">No files received yet</p>
+            </div>
+        </div>
+
+        <div class="files-section">
+            <div class="section-header">
+                <h2>📁 Files to Download</h2>
+                <span class="section-badge">on Android</span>
+            </div>
+            <div id="downloadsList" class="files-list">
+                <p class="empty-state">Add files to 'toDownload' folder on Mac</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
