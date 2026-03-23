@@ -6,7 +6,7 @@ Implement a passcode-based connection handshake in `main.go` following the singl
 
 ## Tasks
 
-- [ ] 1. Add SessionManager data structures and constructor to main.go
+- [x] 1. Add SessionManager data structures and constructor to main.go
   - Define `Session`, `ConnectionRequest`, `Lockout`, and `SessionManager` structs
   - Implement `newSessionManager()` that generates the initial passcode using `crypto/rand`
   - Implement `generatePasscode()` helper returning a zero-padded 6-digit string
@@ -22,7 +22,7 @@ Implement a passcode-based connection handshake in `main.go` following the singl
     - Verify token is a 64-character hex string across N generations
     - **Validates: Requirements 3.2**
 
-- [ ] 2. Implement passcode and request management methods on SessionManager
+- [x] 2. Implement passcode and request management methods on SessionManager
   - `RefreshPasscode()` — generate new passcode, auto-reject all pending requests (write lock)
   - `SubmitPasscode(ip, passcode string)` — validate format, check lockout, compare passcode, create `ConnectionRequest`; increment failure count on mismatch; lock IP at 5 failures
   - `GetRequest(id string)` — return request by ID (read lock)
@@ -67,7 +67,7 @@ Implement a passcode-based connection handshake in `main.go` following the singl
     - **Property 12: Concurrent session cap is enforced at 3**
     - **Validates: Requirements 5.1**
 
-- [ ] 3. Implement session management methods on SessionManager
+- [x] 3. Implement session management methods on SessionManager
   - `ValidateToken(token string) bool` — check token exists in sessions map (read lock)
   - `ListSessions()` — return all active sessions (read lock)
   - `TerminateSession(token string)` — remove session from map (write lock)
@@ -81,7 +81,7 @@ Implement a passcode-based connection handshake in `main.go` following the singl
     - **Property 14: Token invalidation on session termination**
     - **Validates: Requirements 6.2, 6.4**
 
-- [ ] 4. Implement background cleanup goroutine
+- [x] 4. Implement background cleanup goroutine
   - Start a goroutine in `main()` that ticks every 10 seconds
   - Sweep requests with `createdAt` > 60s and status "pending" → set to "rejected"
   - Sweep lockouts with `lockedAt` > 120s → delete from map
@@ -92,10 +92,10 @@ Implement a passcode-based connection handshake in `main.go` following the singl
     - **Property 10: Stale requests are auto-rejected after 60 seconds**
     - **Validates: Requirements 3.5**
 
-- [ ] 5. Checkpoint — Ensure all SessionManager unit and property tests pass
+- [x] 5. Checkpoint — Ensure all SessionManager unit and property tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Implement localhost bypass and session auth middleware
+- [x] 6. Implement localhost bypass and session auth middleware
   - `localhostBypassMiddleware` — parse `r.RemoteAddr`, set `ctx` value `isLocalhost=true` for `127.0.0.1`/`::1`, skip auth for those requests
   - `sessionAuthMiddleware` — for non-localhost requests on protected routes, read `Authorization: Bearer` header (fallback `X-Session-Token`), call `sm.ValidateToken()`; return 401 JSON with `redirect:"/connect"` on failure; return 403 for non-localhost access to management API paths
   - Wire middleware chain: `loggingMiddleware → localhostBypassMiddleware → sessionAuthMiddleware → mux`
@@ -114,7 +114,7 @@ Implement a passcode-based connection handshake in `main.go` following the singl
     - **Property 11: Protected endpoints require a valid session token**
     - **Validates: Requirements 4.1, 4.2, 4.3, 6.3**
 
-- [ ] 7. Implement connection API handlers and register routes
+- [x] 7. Implement connection API handlers and register routes
   - `handleConnect` — `GET /connect`: serve `index.html` (passcode gate view will be activated by JS)
   - `handleSubmitPasscode` — `POST /api/connect`: decode `{"passcode":"..."}`, call `sm.SubmitPasscode()`, return `{"status":"pending","requestId":"..."}` or error JSON
   - `handleConnectStatus` — `GET /api/connect/status?id=...`: call `sm.GetRequest()`, return status/token JSON or 404
@@ -135,17 +135,17 @@ Implement a passcode-based connection handshake in `main.go` following the singl
     - Test `GET /` serves HTML for localhost without token
     - _Requirements: 2.4, 4.2, 5.2, 7.1_
 
-- [ ] 8. Checkpoint — Ensure all handler and middleware tests pass
+- [x] 8. Checkpoint — Ensure all handler and middleware tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 9. Update index.html with three view sections
+- [x] 9. Update index.html with three view sections
   - Add `#view-connect` div: 6-digit passcode input, submit button, error display, waiting-for-approval state
   - Add `#view-host` div: passcode display with refresh button, pending requests list, active sessions list with session count badge and terminate buttons
   - Add `#view-main` div: wrap existing file transfer UI content inside this div
   - Hide all views by default; JS will show the correct one on load
   - _Requirements: 1.2, 1.4, 2.1, 3.1, 3.4, 5.2, 5.4, 6.1, 7.2_
 
-- [ ] 10. Update app.js with view routing and session management
+- [x] 10. Update app.js with view routing and session management
   - On `init()`, call `GET /api/session-check` and show the correct view (`#view-connect`, `#view-host`, or `#view-main`)
   - Implement `showView(id)` helper that hides all views and shows the target
   - Add `sessionToken` variable; load from `localStorage` on startup
@@ -154,13 +154,13 @@ Implement a passcode-based connection handshake in `main.go` following the singl
   - Implement host panel logic: fetch and display passcode from `GET /api/passcode`, refresh button calls `POST /api/passcode/refresh`, poll `GET /api/requests` every 2s and render approve/reject buttons, poll `GET /api/sessions` every 5s and render terminate buttons with session count
   - _Requirements: 1.2, 1.4, 2.1, 2.2, 3.1, 3.4, 4.2, 5.2, 5.4, 6.1, 6.4_
 
-- [ ] 11. Add CSS styles for new views in style.css
+- [x] 11. Add CSS styles for new views in style.css
   - Styles for `#view-connect`: centered card, 6-digit input, error/waiting states
   - Styles for `#view-host`: passcode display (large monospace), request cards, session list, session count badge
   - Ensure responsive layout consistent with existing styles
   - _Requirements: 1.2, 2.1, 3.1, 5.4, 6.1_
 
-- [ ] 12. Final checkpoint — Ensure all tests pass and feature is wired end-to-end
+- [x] 12. Final checkpoint — Ensure all tests pass and feature is wired end-to-end
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
