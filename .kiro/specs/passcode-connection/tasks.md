@@ -126,7 +126,7 @@ Implement a passcode-based connection handshake in `main.go` following the singl
   - `handleListSessions` — `GET /api/sessions` (localhost only): return sessions JSON
   - `handleTerminateSession` — `DELETE /api/sessions/{token}` (localhost only): call `sm.TerminateSession()`
   - `handleSessionCheck` — `GET /api/session-check`: return `{"role":"host"}` for localhost, `{"role":"client","authenticated":true/false}` for others
-  - Register all new routes in `main()` mux
+  - Register all new routes in `main()` mux, including `GET /api/session-check`
   - _Requirements: 1.2, 1.3, 2.3, 2.4, 3.1, 3.2, 3.3, 5.4, 6.1, 7.2_
 
   - [ ]* 7.1 Write unit tests for API handler response shapes
@@ -170,3 +170,4 @@ Implement a passcode-based connection handshake in `main.go` following the singl
 - Each property test must include the comment tag: `// Feature: passcode-connection, Property <N>: <property text>`
 - All backend code lives in `main.go`; test code lives in `main_test.go`
 - Session state is in-memory only and does not persist across server restarts
+- **Lockout duration discrepancy**: Requirements 2.5 specifies 60 seconds; the design (Property 7, error table) specifies 120 seconds. Implement 120 seconds as defined in the design document.
